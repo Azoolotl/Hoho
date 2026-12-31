@@ -43,6 +43,8 @@ jobs:
         shell: bash
         run: |
           cd work
+          export GSON=$(find ~/.gradle/caches -name 'gson-*.jar' ! -name '*sources*' | head -n 1)
+          set -o pipefail
           sh test.sh 2>&1 | sed 's/^/LOGIC: /'
           echo "LOGIC: exit ok"
       - name: Smoke test dedicated server
